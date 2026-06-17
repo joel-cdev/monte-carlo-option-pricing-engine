@@ -28,17 +28,71 @@ A Python-based financial modeling project that prices European call and put opti
 - NumPy
 - SciPy
 - Matplotlib
+- Streamlit
 - Pytest
 
 ## How to Run
 
-Create and activate a virtual environment:
+### Create and activate a virtual environment
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
 
-Run the interactive dashboard:
+### Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+### Run the main script
+
+```powershell
+python main.py
+```
+
+### Run the interactive dashboard
 
 ```powershell
 streamlit run app.py
+```
+
+### Run tests
+
+```powershell
+python -m pytest
+```
+
+## Example Output
+
+```text
+European Option Pricing
+-----------------------
+Black-Scholes Call Price: 10.45
+Monte Carlo Call Price: 10.47
+
+Black-Scholes Put Price: 5.57
+Monte Carlo Put Price: 5.57
+
+Greeks
+------
+Call Delta: 0.6368
+Put Delta: -0.3632
+Gamma: 0.0188
+Vega: 0.3752
+```
+
+## Project Purpose
+
+This project demonstrates:
+
+- Probability and statistics
+- Stochastic simulation
+- Numerical methods
+- Financial mathematics
+- Object-oriented programming
+- Data visualization
+- Unit testing
+
+This project was built to showcase practical applications of quantitative finance and Monte Carlo methods using Python.
