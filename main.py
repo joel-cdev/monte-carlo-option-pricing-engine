@@ -1,5 +1,6 @@
 from option_pricing.black_scholes import BlackScholes
 from option_pricing.monte_carlo import MonteCarloOptionPricer
+from option_pricing.greeks import Greeks
 
 
 def main():
@@ -11,6 +12,7 @@ def main():
 
     bs_model = BlackScholes(S, K, T, r, sigma)
     mc_model = MonteCarloOptionPricer(S, K, T, r, sigma, simulations=100000)
+    greek_model = Greeks(S, K, T, r, sigma)
 
     print("European Option Pricing")
     print("-----------------------")
@@ -19,6 +21,13 @@ def main():
     print()
     print("Black-Scholes Put Price:", round(bs_model.put_price(), 2))
     print("Monte Carlo Put Price:", round(mc_model.put_price(), 2))
+    print()
+    print("Greeks")
+    print("------")
+    print("Call Delta:", round(greek_model.call_delta(), 4))
+    print("Put Delta:", round(greek_model.put_delta(), 4))
+    print("Gamma:", round(greek_model.gamma(), 4))
+    print("Vega:", round(greek_model.vega(), 4))
 
 
 if __name__ == "__main__":
