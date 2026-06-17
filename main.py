@@ -1,6 +1,11 @@
 from option_pricing.black_scholes import BlackScholes
 from option_pricing.monte_carlo import MonteCarloOptionPricer
 from option_pricing.greeks import Greeks
+from option_pricing.visualizations import (
+    simulate_stock_paths,
+    plot_stock_paths,
+    plot_terminal_distribution
+)
 
 
 def main():
@@ -28,6 +33,12 @@ def main():
     print("Put Delta:", round(greek_model.put_delta(), 4))
     print("Gamma:", round(greek_model.gamma(), 4))
     print("Vega:", round(greek_model.vega(), 4))
+
+    paths = simulate_stock_paths(S, T, r, sigma, simulations=10)
+    plot_stock_paths(paths)
+
+    terminal_prices = mc_model.simulate_terminal_prices()
+    plot_terminal_distribution(terminal_prices)
 
 
 if __name__ == "__main__":
